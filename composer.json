@@ -1,0 +1,51 @@
+{
+    "name": "asimcreative/woo-order-status-sms-template",
+    "description": "Compose WooCommerce order status messages (processing, shipped, COD confirmation, delivered, cancelled) from English and Urdu templates, preview them on the order screen and send them yourself with copy or WhatsApp click-to-chat. No paid SMS API.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/asimcreative/woo-order-status-sms-template",
+    "keywords": [
+        "wordpress",
+        "wordpress-plugin",
+        "woocommerce",
+        "order-status",
+        "sms-template",
+        "whatsapp",
+        "urdu",
+        "cash-on-delivery"
+    ],
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimSaleem\\WooOrderStatusSms\\": "src/",
+            "AsimSaleem\\WooOrderStatusSms\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
