@@ -31,7 +31,6 @@ final class FakeOrder {
 				'payment_method'       => 'cod',
 				'payment_method_title' => 'Cash on delivery',
 				'status'               => 'processing',
-				'paid'                 => false,
 				'date_created'         => new \DateTimeImmutable( '2026-12-16 10:30:00' ),
 			),
 			$data
@@ -49,10 +48,6 @@ final class FakeOrder {
 
 	public function get_items() {
 		return $this->items;
-	}
-
-	public function is_paid() {
-		return (bool) $this->data['paid'];
 	}
 }
 

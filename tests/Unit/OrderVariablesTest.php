@@ -47,10 +47,14 @@ final class OrderVariablesTest extends TestCase {
 		$this->assertSame( '0300 0000000', $vars['support_phone'] );
 	}
 
-	public function test_amount_due_only_for_unpaid_cod() {
+	public function test_amount_due_only_for_open_cod_orders() {
 		$this->assertSame( '', OrderVariables::from_order( new FakeOrder( array( 'payment_method' => 'stripe' ) ) )['amount_due'] );
-		$this->assertSame( '', OrderVariables::from_order( new FakeOrder( array( 'paid' => true ) ) )['amount_due'] );
 		$this->assertSame( 'PKR 2,450.00', OrderVariables::from_order( new FakeOrder() )['amount_due'] );
+		// "Completed" often means "handed to the courier": cash is still due.
+		$this->assertSame( 'PKR 2,450.00', OrderVariables::from_order( new FakeOrder( array( 'status' => 'completed' ) ) )['amount_due'] );
+		foreach ( array( 'cancelled', 'refunded', 'failed', 'delivered' ) as $status ) {
+			$this->assertSame( '', OrderVariables::from_order( new FakeOrder( array( 'status' => $status ) ) )['amount_due'], $status );
+		}
 	}
 
 	public function test_falls_back_to_shipping_name() {

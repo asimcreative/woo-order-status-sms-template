@@ -69,7 +69,7 @@ final class Labels {
 			'first_name'     => __( 'Customer first name', 'woo-order-status-sms-template' ),
 			'order_number'   => __( 'Order number', 'woo-order-status-sms-template' ),
 			'total'          => __( 'Order total', 'woo-order-status-sms-template' ),
-			'amount_due'     => __( 'Amount to collect: the total for unpaid cash on delivery orders, otherwise empty', 'woo-order-status-sms-template' ),
+			'amount_due'     => __( 'Amount to collect: the total for cash on delivery orders that are not cancelled, refunded or delivered, otherwise empty', 'woo-order-status-sms-template' ),
 			'payment_method' => __( 'Payment method title', 'woo-order-status-sms-template' ),
 			'items'          => __( 'Products and quantities, e.g. "Lawn suit x2"', 'woo-order-status-sms-template' ),
 			'tracking'       => __( 'Tracking number', 'woo-order-status-sms-template' ),

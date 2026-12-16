@@ -66,8 +66,6 @@ final class OrderVariables {
 		}
 
 		$total    = call_user_func( $context['format_money'], (float) $order->get_total(), (string) $order->get_currency() );
-		$is_cod   = 'cod' === $order->get_payment_method();
-		$is_paid  = is_callable( array( $order, 'is_paid' ) ) ? (bool) $order->is_paid() : false;
 		$tracking = self::tracking( $order );
 
 		return array(
@@ -75,7 +73,7 @@ final class OrderVariables {
 			'first_name'     => $first,
 			'order_number'   => (string) $order->get_order_number(),
 			'total'          => (string) $total,
-			'amount_due'     => ( $is_cod && ! $is_paid ) ? (string) $total : '',
+			'amount_due'     => self::collects_cash( $order ) ? (string) $total : '',
 			'payment_method' => (string) $order->get_payment_method_title(),
 			'items'          => self::items( $order ),
 			'tracking'       => $tracking['number'],
@@ -86,6 +84,24 @@ final class OrderVariables {
 			'store_name'     => (string) $context['store_name'],
 			'support_phone'  => (string) $context['support_phone'],
 		);
+	}
+
+	/**
+	 * Whether the courier still collects the total: cash on delivery orders
+	 * that are not cancelled, refunded or failed.
+	 *
+	 * WooCommerce treats "processing" and "completed" as paid, but for cash
+	 * on delivery the money is only collected at the door, and many stores
+	 * mark orders "completed" when they hand them to the courier.
+	 *
+	 * @param object $order Order.
+	 * @return bool
+	 */
+	public static function collects_cash( $order ) {
+		if ( 'cod' !== $order->get_payment_method() ) {
+			return false;
+		}
+		return ! in_array( (string) $order->get_status(), array( 'cancelled', 'refunded', 'failed', 'delivered' ), true );
 	}
 
 	/**
