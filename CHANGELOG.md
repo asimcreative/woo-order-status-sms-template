@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 - 2026-12-16
+
+### Added
+
+- Template engine with `{placeholder}` values and optional `[ ... ]` segments that drop out when a value is empty.
+- Five message types (processing, COD confirmation, shipped, delivered, cancelled) with English and Urdu default templates.
+- Order variables: name, order number, total, amount due for unpaid cash on delivery orders, items, courier, tracking number and link, status, date, store name and support phone.
+- Support for the WooCommerce Shipment Tracking extension's tracking data.
+- "Customer message" box on the order screen with live preview, right-to-left Urdu preview, SMS character and segment counter, and Copy, WhatsApp and SMS buttons.
+- Courier, tracking number, tracking link and message language fields saved as order meta.
+- WooCommerce > Settings > Order messages tab: default language, country calling code, support phone, status mapping and templates.
+- Optional private order note when a message is copied or opened in WhatsApp or SMS.
+- Phone normalisation to international format for wa.me and sms: links.
+- Rupee prices written as "Rs" so English messages stay in GSM-7.
+- Filters: `wosst_message_vars`, `wosst_message`, `wosst_price_text` and `wosst_settings_fields`.
+- HPOS compatibility declaration and support for both order screens.
+- Uninstall routine that removes the plugin options on single sites and multisite.
+- PHPUnit tests for the template engine, message length, phones, message types, order variables, price text, settings and uninstall.
