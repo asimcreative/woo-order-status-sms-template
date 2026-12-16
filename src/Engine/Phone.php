@@ -42,7 +42,7 @@ final class Phone {
 		} elseif ( '' !== $code && 0 === strpos( $digits, $code ) && strlen( $digits ) > strlen( $code ) + 8 ) {
 			$number = $digits;
 		} elseif ( '92' === $code && 10 === strlen( $digits ) && '3' === $digits[0] ) {
-			// Pakistani mobile typed without the leading 0: 3001234567.
+			// Pakistani mobile typed without the leading 0: 3000000000.
 			$number = $code . $digits;
 		} else {
 			$number = $digits;
