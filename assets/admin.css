@@ -1,0 +1,13 @@
+/* Customer message box on the order screen. */
+.wosst-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.wosst-row label { flex: none; min-width: 6.5em; font-weight: 600; }
+.wosst-row select, .wosst-row input { flex: 1; min-width: 0; max-width: 100%; }
+.wosst-preview { width: 100%; margin-top: 4px; font-size: 13px; line-height: 1.5; resize: vertical; }
+.wosst-preview[dir="rtl"] { font-size: 15px; line-height: 1.9; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", Tahoma, sans-serif; }
+.wosst-counter { margin: 4px 0 8px; }
+.wosst-counter.is-long { color: #b32d2e; }
+.wosst-edited { margin: -4px 0 8px; font-style: italic; }
+.wosst-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.wosst-actions .button { flex: 1 1 auto; text-align: center; }
+.wosst-phone { margin-top: 8px; word-break: break-all; }
+.wosst hr { margin: 12px 0; }

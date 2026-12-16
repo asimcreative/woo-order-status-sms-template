@@ -38,6 +38,14 @@ final class Plugin {
 			add_action( 'admin_notices', array( __CLASS__, 'missing_woocommerce_notice' ) );
 			return;
 		}
+
+		if ( is_admin() ) {
+			( new Admin\SettingsTab() )->register();
+			( new Admin\OrderMetaBox() )->register();
+			( new Admin\Assets() )->register();
+			( new Admin\Ajax() )->register();
+			add_filter( 'plugin_action_links_' . plugin_basename( WOSST_FILE ), array( __CLASS__, 'action_links' ) );
+		}
 	}
 
 	/**
@@ -47,6 +55,24 @@ final class Plugin {
 	 */
 	public static function load_textdomain() {
 		load_plugin_textdomain( 'woo-order-status-sms-template', false, dirname( plugin_basename( WOSST_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Add a "Settings" link on the Plugins screen.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public static function action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . Admin\SettingsTab::TAB ) ),
+				esc_html__( 'Settings', 'woo-order-status-sms-template' )
+			)
+		);
+		return $links;
 	}
 
 	/**
