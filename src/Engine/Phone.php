@@ -69,7 +69,7 @@ final class Phone {
 	}
 
 	/**
-	 * sms: link that opens the phone's messaging app with the text filled in.
+	 * Link with the sms: scheme that opens the messaging app with the text filled in.
 	 * "?&body=" works on both Android and iOS.
 	 *
 	 * @param string $international Digits from to_international().
@@ -89,7 +89,7 @@ final class Phone {
 	 * @return string
 	 */
 	private static function calling_code( $country, $fallback ) {
-		$codes = array(
+		$codes   = array(
 			'PK' => '92',
 			'IN' => '91',
 			'BD' => '880',

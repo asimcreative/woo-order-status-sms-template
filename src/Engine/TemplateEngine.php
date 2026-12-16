@@ -48,21 +48,21 @@ final class TemplateEngine {
 
 		$text = preg_replace_callback(
 			self::SEGMENT,
-			static function ( $match ) use ( $values ) {
-				foreach ( self::placeholders_in( $match[1] ) as $name ) {
+			static function ( $found ) use ( $values ) {
+				foreach ( self::placeholders_in( $found[1] ) as $name ) {
 					if ( ! isset( $values[ $name ] ) || '' === $values[ $name ] ) {
 						return '';
 					}
 				}
-				return $match[1];
+				return $found[1];
 			},
 			$text
 		);
 
 		$text = preg_replace_callback(
 			self::PLACEHOLDER,
-			static function ( $match ) use ( $values ) {
-				return array_key_exists( $match[1], $values ) ? $values[ $match[1] ] : $match[0];
+			static function ( $found ) use ( $values ) {
+				return array_key_exists( $found[1], $values ) ? $values[ $found[1] ] : $found[0];
 			},
 			$text
 		);
