@@ -11,6 +11,7 @@ use AsimSaleem\WooOrderStatusSms\Engine\MessageLength;
 use AsimSaleem\WooOrderStatusSms\Engine\MessageTypes;
 use AsimSaleem\WooOrderStatusSms\Engine\OrderVariables;
 use AsimSaleem\WooOrderStatusSms\Engine\Phone;
+use AsimSaleem\WooOrderStatusSms\Engine\PriceText;
 use AsimSaleem\WooOrderStatusSms\Engine\TemplateEngine;
 
 defined( 'ABSPATH' ) || exit;
@@ -135,16 +136,26 @@ final class MessageComposer {
 	}
 
 	/**
-	 * Price as plain text ("Rs 2,450.00"), for messages.
+	 * Price as plain, SMS-friendly text ("Rs 2,450.00"), using the store's
+	 * price format.
 	 *
 	 * @param float  $amount   Amount.
 	 * @param string $currency Currency code.
 	 * @return string
 	 */
 	public static function plain_price( $amount, $currency ) {
-		$html = wc_price( $amount, array( 'currency' => $currency ) );
-		$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
-		return trim( str_replace( "\xC2\xA0", ' ', $text ) );
+		$html   = wc_price( $amount, array( 'currency' => $currency ) );
+		$text   = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
+		$symbol = html_entity_decode( get_woocommerce_currency_symbol( $currency ), ENT_QUOTES, 'UTF-8' );
+
+		/**
+		 * Filters the price text used in messages.
+		 *
+		 * @param string $price    Price, e.g. "Rs 2,450.00".
+		 * @param float  $amount   Amount.
+		 * @param string $currency Currency code.
+		 */
+		return (string) apply_filters( 'wosst_price_text', PriceText::plain( $text, $symbol, $currency ), $amount, $currency );
 	}
 
 	/**

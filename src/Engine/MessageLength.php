@@ -77,6 +77,16 @@ final class MessageLength {
 	}
 
 	/**
+	 * Whether the text uses only the GSM-7 alphabet (basic or extension).
+	 *
+	 * @param string $text Text.
+	 * @return bool
+	 */
+	public static function is_gsm( $text ) {
+		return 'GSM-7' === self::analyze( $text )['encoding'];
+	}
+
+	/**
 	 * Split UTF-8 text into characters.
 	 *
 	 * @param string $text Text.
