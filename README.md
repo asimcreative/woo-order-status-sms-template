@@ -2,12 +2,7 @@
 
 Write order status messages once, in English and Urdu, and send them to customers in two clicks from the WooCommerce order screen. The plugin fills in the customer's name, order number, total, courier and tracking number, shows a live preview with an SMS length counter, and gives you **Copy**, **WhatsApp** and **SMS** buttons. You send the message yourself from your own phone or WhatsApp. There is no paid SMS gateway, no API key and no per-message cost.
 
-[![CI](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml)
-[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
-[![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
-[![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/)
-[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](https://woocommerce.com/document/high-performance-order-storage/)
+[![CI](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml) [![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](https://woocommerce.com/document/high-performance-order-storage/)
 
 Built for small stores, especially cash on delivery shops in Pakistan, where a quick WhatsApp message ("your parcel is on its way, please keep Rs 2,450 ready") saves failed deliveries and returns.
 
@@ -152,26 +147,19 @@ The unit tests do not need WordPress or a database. They cover the template engi
 
 ## FAQ
 
-**Does this send SMS automatically?**
-No, and that is on purpose. The plugin writes the message and opens WhatsApp, your SMS app or the clipboard. You press send. There is no gateway to pay for and no API key to manage.
+**Does this send SMS automatically?** No, and that is on purpose. The plugin writes the message and opens WhatsApp, your SMS app or the clipboard. You press send. There is no gateway to pay for and no API key to manage.
 
-**Why does the WhatsApp button open WhatsApp Web on my computer?**
-wa.me links open WhatsApp Desktop or WhatsApp Web on a computer and the app on a phone. Open the order on your phone to send from the store's WhatsApp number.
+**Why does the WhatsApp button open WhatsApp Web on my computer?** wa.me links open WhatsApp Desktop or WhatsApp Web on a computer and the app on a phone. Open the order on your phone to send from the store's WhatsApp number.
 
-**What does "2 SMS (UCS-2)" mean?**
-One SMS holds 160 plain characters (GSM-7). Urdu and emoji use Unicode (UCS-2), where one SMS holds 70 characters and longer messages are split into parts of 67. The counter shows how many parts your carrier will charge for.
+**What does "2 SMS (UCS-2)" mean?** One SMS holds 160 plain characters (GSM-7). Urdu and emoji use Unicode (UCS-2), where one SMS holds 70 characters and longer messages are split into parts of 67. The counter shows how many parts your carrier will charge for.
 
-**My customers enter phone numbers like 0300-0000000. Will WhatsApp work?**
-Yes. Spaces and dashes are removed and the leading 0 is replaced with your country code from the settings. Numbers that already start with `+` or `00` keep their own country code.
+**My customers enter phone numbers like 0300-0000000. Will WhatsApp work?** Yes. Spaces and dashes are removed and the leading 0 is replaced with your country code from the settings. Numbers that already start with `+` or `00` keep their own country code.
 
-**Can I add another language?**
-The built-in set is English and Urdu. Use the `wosst_message` filter to swap in text for another language, or edit the Urdu templates to suit Roman Urdu.
+**Can I add another language?** The built-in set is English and Urdu. Use the `wosst_message` filter to swap in text for another language, or edit the Urdu templates to suit Roman Urdu.
 
-**Does it work with custom order statuses such as "Shipped" or "Delivered"?**
-Yes. Every registered status appears in the status mapping, so you can link it to a message type.
+**Does it work with custom order statuses such as "Shipped" or "Delivered"?** Yes. Every registered status appears in the status mapping, so you can link it to a message type.
 
-**What happens when I delete the plugin?**
-Its settings are removed. Courier and tracking details on orders are kept, because they are part of your order history.
+**What happens when I delete the plugin?** Its settings are removed. Courier and tracking details on orders are kept, because they are part of your order history.
 
 ## Changelog
 
