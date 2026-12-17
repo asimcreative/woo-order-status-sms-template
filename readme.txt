@@ -54,21 +54,29 @@ Wrap text in square brackets and it is left out when its placeholder is empty. "
 
 == Frequently Asked Questions ==
 
-= Does it send SMS automatically? =
+= Does this send SMS automatically? =
 
-No. It writes the message and opens WhatsApp, your SMS app or the clipboard. You press send.
+No, and that is on purpose. The plugin writes the message and opens WhatsApp, your SMS app or the clipboard. You press send. There is no gateway to pay for and no API key to manage.
 
 = What does "2 SMS (UCS-2)" mean? =
 
-Urdu text and emoji use Unicode, where one SMS holds 70 characters and longer messages are split into parts of 67. Plain English text fits 160 characters in one SMS.
+One SMS holds 160 plain characters (GSM-7). Urdu and emoji use Unicode (UCS-2), where one SMS holds 70 characters and longer messages are split into parts of 67. The counter shows how many parts your carrier will charge for.
 
-= Can I change the messages? =
+= My customers enter phone numbers like 0300-0000000. Will WhatsApp work? =
 
-Yes, every template can be edited in the settings. Leave a template empty to go back to the default. Developers can also use the wosst_message and wosst_message_vars filters.
+Yes. Spaces and dashes are removed and the leading 0 is replaced with your country code from the settings. Numbers that already start with + or 00 keep their own country code.
 
-= What is removed when I delete the plugin? =
+= Can I change the messages or add another language? =
 
-The plugin's settings. Courier and tracking details saved on orders are kept as part of your order history.
+Yes. Every template can be edited under WooCommerce > Settings > Order messages; leave one empty to go back to the default. The built-in languages are English and Urdu; use the wosst_message filter to swap in text for another language, or edit the Urdu templates to suit Roman Urdu.
+
+= Does it work with custom order statuses such as "Shipped" or "Delivered"? =
+
+Yes. Every registered status appears in the status mapping, so you can link it to a message type.
+
+= What happens when I delete the plugin? =
+
+Its settings are removed. Courier and tracking details on orders are kept, because they are part of your order history.
 
 == Changelog ==
 
