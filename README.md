@@ -8,6 +8,8 @@ On each order it fills in the customer's name, order number, total, courier and 
 
 [![CI](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml) [![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](https://woocommerce.com/document/high-performance-order-storage/)
 
+![Customer message box on an order screen on a local test store (WordPress 7.2, WooCommerce 11.3): the filled-in "Order received" message, its character and SMS count, Copy, WhatsApp and SMS buttons, and courier and tracking fields](docs/screenshot-order-message.png)
+
 Built for small stores, especially cash on delivery shops in Pakistan, where a quick WhatsApp message ("your parcel is on its way, please keep Rs 2,450 ready") saves failed deliveries and returns.
 
 ## Features
@@ -24,6 +26,12 @@ Built for small stores, especially cash on delivery shops in Pakistan, where a q
 - **Optional order notes:** a private note such as `Customer message "Shipped" (English) opened in WhatsApp by Asim.` is added when you use Copy, WhatsApp or SMS.
 - **HPOS compatible** (High-Performance Order Storage) and the legacy posts screen.
 - **No external requests.** Nothing is sent from your server, and no data leaves the store.
+
+## Screenshots
+
+![WooCommerce, Settings, Order messages tab: default language, calling code, support phone and the suggested message per order status](docs/screenshot-settings.png)
+
+Screenshots are from a local test store (WordPress 7.2, WooCommerce 11.3) with sample products and a test order.
 
 ## Requirements
 
