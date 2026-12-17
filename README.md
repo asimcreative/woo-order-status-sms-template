@@ -2,12 +2,12 @@
 
 Write order status messages once, in English and Urdu, and send them to customers in two clicks from the WooCommerce order screen. The plugin fills in the customer's name, order number, total, courier and tracking number, shows a live preview with an SMS length counter, and gives you **Copy**, **WhatsApp** and **SMS** buttons. You send the message yourself from your own phone or WhatsApp. There is no paid SMS gateway, no API key and no per-message cost.
 
+[![CI](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-order-status-sms-template/actions/workflows/ci.yml)
 [![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-21759b.svg)](https://wordpress.org/)
 [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
 [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](https://woocommerce.com/document/high-performance-order-storage/)
-[![Tests: PHPUnit](https://img.shields.io/badge/tests-PHPUnit-green.svg)](tests/Unit)
 
 Built for small stores, especially cash on delivery shops in Pakistan, where a quick WhatsApp message ("your parcel is on its way, please keep Rs 2,450 ready") saves failed deliveries and returns.
 
