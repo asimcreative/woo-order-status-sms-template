@@ -40,6 +40,30 @@ final class PhoneTest extends TestCase {
 		$this->assertSame( '447700900123', Phone::to_international( '07700 900123', '92', 'gb' ) );
 	}
 
+	/**
+	 * @dataProvider national_numbers_without_zero
+	 *
+	 * @param string $raw      Number as typed.
+	 * @param string $country  Billing country.
+	 * @param string $expected International digits.
+	 */
+	public function test_national_number_without_leading_zero_gets_country_code( $raw, $country, $expected ) {
+		$this->assertSame( $expected, Phone::to_international( $raw, '92', $country ) );
+	}
+
+	public static function national_numbers_without_zero() {
+		return array(
+			'India mobile'            => array( '98765 43210', 'IN', '919876543210' ),
+			'India mobile starting 91' => array( '9123456789', 'IN', '919123456789' ),
+			'US number'               => array( '(555) 123-4567', 'US', '15551234567' ),
+			'UAE mobile'              => array( '50 000 0000', 'AE', '971500000000' ),
+			'Qatar mobile'            => array( '3312 3456', 'QA', '97433123456' ),
+			'Pakistan landline'       => array( '2100000000', 'PK', '922100000000' ),
+			'foreign number kept'     => array( '447700900123', 'PK', '447700900123' ),
+			'US with country code'    => array( '1 555 123 4567', 'US', '15551234567' ),
+		);
+	}
+
 	public function test_unknown_country_uses_default_code() {
 		$this->assertSame( '923000000000', Phone::to_international( '03000000000', '+92', 'ZZ' ) );
 	}

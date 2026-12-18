@@ -171,7 +171,7 @@ One SMS holds 160 plain characters (GSM-7). Urdu and emoji use Unicode (UCS-2), 
 
 ### My customers enter phone numbers like 0300-0000000. Will WhatsApp work?
 
-Yes. Spaces and dashes are removed and the leading 0 is replaced with your country code from the settings. Numbers that already start with `+` or `00` keep their own country code.
+Yes. Spaces and dashes are removed and the leading 0 is replaced with your country code from the settings. Numbers that already start with `+` or `00` keep their own country code. A national number typed without the 0 (for example 3000000000, a 10-digit Indian or US number, or an 8-digit Qatar number) gets the country code too, taken from the billing country when the plugin knows it.
 
 ### Can I change the messages or add another language?
 
