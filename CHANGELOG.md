@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Phone numbers typed without a leading 0 now get the calling code for India, the US and Canada, the UK, Bangladesh and the Gulf countries, not only for Pakistani mobiles, so wa.me and sms: links open the right chat (for example 9876543210 with an Indian billing address becomes 919876543210 instead of 9876543210).
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

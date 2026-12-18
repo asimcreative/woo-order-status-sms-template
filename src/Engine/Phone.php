@@ -17,6 +17,27 @@ defined( 'ABSPATH' ) || exit;
 final class Phone {
 
 	/**
+	 * Length of a national number without the trunk 0, per calling code.
+	 * A number of exactly this length, typed without + or 0, gets the
+	 * calling code added.
+	 *
+	 * @var array<string, int>
+	 */
+	const NATIONAL_LENGTHS = array(
+		'1'   => 10, // US and Canada.
+		'44'  => 10, // United Kingdom.
+		'91'  => 10, // India.
+		'92'  => 10, // Pakistan.
+		'880' => 10, // Bangladesh.
+		'971' => 9,  // United Arab Emirates.
+		'966' => 9,  // Saudi Arabia.
+		'965' => 8,  // Kuwait.
+		'968' => 8,  // Oman.
+		'973' => 8,  // Bahrain.
+		'974' => 8,  // Qatar.
+	);
+
+	/**
 	 * Normalise to international format, digits only (e.g. 923000000000).
 	 *
 	 * @param string $raw          Number as typed.
@@ -32,6 +53,7 @@ final class Phone {
 		$has_plus = 0 === strpos( $raw, '+' );
 		$digits   = preg_replace( '/\D+/', '', $raw );
 		$code     = self::calling_code( $country, $country_code );
+		$national = isset( self::NATIONAL_LENGTHS[ $code ] ) ? self::NATIONAL_LENGTHS[ $code ] : 0;
 
 		if ( $has_plus ) {
 			$number = $digits;
@@ -41,8 +63,10 @@ final class Phone {
 			$number = $code . substr( $digits, 1 );
 		} elseif ( '' !== $code && 0 === strpos( $digits, $code ) && strlen( $digits ) > strlen( $code ) + 8 ) {
 			$number = $digits;
-		} elseif ( '92' === $code && 10 === strlen( $digits ) && '3' === $digits[0] ) {
-			// Pakistani mobile typed without the leading 0: 3000000000.
+		} elseif ( $national > 0 && strlen( $digits ) === $national ) {
+			// National number typed without a leading 0: 3000000000 in
+			// Pakistan, 9876543210 in India, 5551234567 in the US, or an
+			// 8-digit Qatar number (those countries have no trunk 0 at all).
 			$number = $code . $digits;
 		} else {
 			$number = $digits;
