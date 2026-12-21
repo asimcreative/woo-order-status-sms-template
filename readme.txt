@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.0
 WC tested up to: 11.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,11 @@ Yes. Every registered status appears in the status mapping, so you can link it t
 Its settings are removed. Courier and tracking details on orders are kept, because they are part of your order history.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed: the amount due on cash on delivery orders leaves out partial refunds.
+* Fixed: a 0 typed after the calling code (+92 (0)300 0000000) is dropped from WhatsApp and SMS links.
+* Fixed: numbers typed without a leading 0 get the calling code for India, the US and Canada, the UK, Bangladesh and the Gulf countries, not only for Pakistani mobiles.
 
 = 1.0.0 =
 * First release: five message types in English and Urdu, placeholders with optional segments, order screen preview with Copy, WhatsApp and SMS buttons, SMS counter, tracking fields, status mapping, HPOS support.
