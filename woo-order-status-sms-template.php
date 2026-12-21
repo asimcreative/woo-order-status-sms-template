@@ -3,7 +3,7 @@
  * Plugin Name:          Woo Order Status SMS Template
  * Plugin URI:           https://github.com/asimcreative/woo-order-status-sms-template
  * Description:          Compose order status messages (processing, shipped, COD confirmation, delivered, cancelled) from English and Urdu templates with placeholders, preview them on the order screen and send them yourself with Copy or WhatsApp click-to-chat. No paid SMS API.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.6
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,7 +25,7 @@ if ( defined( 'WOSST_VERSION' ) ) {
 	return;
 }
 
-define( 'WOSST_VERSION', '1.0.0' );
+define( 'WOSST_VERSION', '1.0.1' );
 define( 'WOSST_FILE', __FILE__ );
 define( 'WOSST_DIR', __DIR__ . '/' );
 
