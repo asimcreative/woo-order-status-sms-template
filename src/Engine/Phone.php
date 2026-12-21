@@ -38,6 +38,14 @@ final class Phone {
 	);
 
 	/**
+	 * Calling codes whose national numbers are written with a leading 0 that
+	 * is not dialled from abroad, as in "+92 (0)300 0000000".
+	 *
+	 * @var string[]
+	 */
+	const TRUNK_ZERO_CODES = array( '44', '91', '92', '880', '971', '966' );
+
+	/**
 	 * Normalise to international format, digits only (e.g. 923000000000).
 	 *
 	 * @param string $raw          Number as typed.
@@ -70,6 +78,13 @@ final class Phone {
 			$number = $code . $digits;
 		} else {
 			$number = $digits;
+		}
+
+		foreach ( self::TRUNK_ZERO_CODES as $trunk_code ) {
+			if ( 0 === strpos( $number, $trunk_code . '0' ) ) {
+				$number = $trunk_code . substr( $number, strlen( $trunk_code ) + 1 );
+				break;
+			}
 		}
 
 		$length = strlen( $number );
