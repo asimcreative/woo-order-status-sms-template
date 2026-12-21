@@ -64,6 +64,29 @@ final class PhoneTest extends TestCase {
 		);
 	}
 
+	/**
+	 * @dataProvider numbers_with_code_and_zero
+	 *
+	 * @param string $raw      Number as typed.
+	 * @param string $country  Billing country.
+	 * @param string $expected International digits.
+	 */
+	public function test_zero_after_the_calling_code_is_dropped( $raw, $country, $expected ) {
+		$this->assertSame( $expected, Phone::to_international( $raw, '92', $country ) );
+	}
+
+	public static function numbers_with_code_and_zero() {
+		return array(
+			'plus and bracketed zero' => array( '+92 (0)300 0000000', 'PK', '923000000000' ),
+			'plus and zero'           => array( '+92 0300 0000000', 'PK', '923000000000' ),
+			'double zero prefix'      => array( '0092 0300 0000000', 'PK', '923000000000' ),
+			'code without plus'       => array( '92 0300 0000000', 'PK', '923000000000' ),
+			'UK number'               => array( '+44 (0)7700 900123', 'PK', '447700900123' ),
+			'UAE number'              => array( '+971 (0)50 000 0000', 'AE', '971500000000' ),
+			'Italy keeps its zero'    => array( '+39 06 0000 0000', 'PK', '390600000000' ),
+		);
+	}
+
 	public function test_unknown_country_uses_default_code() {
 		$this->assertSame( '923000000000', Phone::to_international( '03000000000', '+92', 'ZZ' ) );
 	}

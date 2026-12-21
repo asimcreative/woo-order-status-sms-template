@@ -21,7 +21,7 @@ Built for small stores, especially cash on delivery shops in Pakistan, where a q
 - **Order screen box** with type and language pickers, live preview, character and SMS segment counter (GSM-7 and Unicode), and Copy, WhatsApp click-to-chat and SMS buttons.
 - **Courier and tracking fields** on the order, saved as order meta. Reads the WooCommerce Shipment Tracking extension's data too, when it is installed.
 - **Status mapping:** choose which message is suggested for each order status, including custom statuses. COD orders can get the COD confirmation first.
-- **Phone normalisation:** `0300 0000000`, `+92 300 0000000` and `0092...` all become `923000000000` for wa.me links.
+- **Phone normalisation:** `0300 0000000`, `+92 300 0000000`, `+92 (0)300 0000000` and `0092...` all become `923000000000` for wa.me links.
 - **SMS-friendly prices:** the rupee sign `₨` is written as `Rs`, so an English message stays in one cheap GSM-7 SMS instead of switching to Unicode.
 - **Optional order notes:** a private note such as `Customer message "Shipped" (English) opened in WhatsApp by Asim.` is added when you use Copy, WhatsApp or SMS.
 - **HPOS compatible** (High-Performance Order Storage) and the legacy posts screen.
