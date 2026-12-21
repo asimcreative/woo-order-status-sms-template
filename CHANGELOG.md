@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Fixed
 
+- `{amount_due}` ignored partial refunds, so after one item was refunded before dispatch the shipped message still asked the customer to keep the full total ready. It is now the total minus refunds, and empty when nothing is left to pay (a fully refunded or free order no longer says "keep Rs 0.00 ready").
 - Phone numbers typed with both the calling code and the 0, such as `+92 (0)300 0000000` or `0092 0300 0000000`, kept the 0 and produced WhatsApp and SMS links to a number that does not exist. The 0 is now dropped for Pakistan, India, Bangladesh, the UK, the UAE and Saudi Arabia.
 - Phone numbers typed without a leading 0 now get the calling code for India, the US and Canada, the UK, Bangladesh and the Gulf countries, not only for Pakistani mobiles, so wa.me and sms: links open the right chat (for example 9876543210 with an Indian billing address becomes 919876543210 instead of 9876543210).
 

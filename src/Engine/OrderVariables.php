@@ -67,13 +67,14 @@ final class OrderVariables {
 
 		$total    = call_user_func( $context['format_money'], (float) $order->get_total(), (string) $order->get_currency() );
 		$tracking = self::tracking( $order );
+		$due      = self::collects_cash( $order ) ? self::outstanding( $order ) : 0.0;
 
 		return array(
 			'name'           => trim( $first . ' ' . $last ),
 			'first_name'     => $first,
 			'order_number'   => (string) $order->get_order_number(),
 			'total'          => (string) $total,
-			'amount_due'     => self::collects_cash( $order ) ? (string) $total : '',
+			'amount_due'     => $due > 0 ? (string) call_user_func( $context['format_money'], $due, (string) $order->get_currency() ) : '',
 			'payment_method' => (string) $order->get_payment_method_title(),
 			'items'          => self::items( $order ),
 			'tracking'       => $tracking['number'],
@@ -84,6 +85,19 @@ final class OrderVariables {
 			'store_name'     => (string) $context['store_name'],
 			'support_phone'  => (string) $context['support_phone'],
 		);
+	}
+
+	/**
+	 * Order total minus partial refunds, for example for an item that was out
+	 * of stock and refunded before dispatch.
+	 *
+	 * @param object $order Order.
+	 * @return float
+	 */
+	private static function outstanding( $order ) {
+		$refunded = is_callable( array( $order, 'get_total_refunded' ) ) ? (float) $order->get_total_refunded() : 0.0;
+		// Rounded, so 0.1 + 0.2 style leftovers do not count as an amount.
+		return round( (float) $order->get_total() - $refunded, 4 );
 	}
 
 	/**
