@@ -71,7 +71,7 @@ wa.me links open WhatsApp Desktop or WhatsApp Web on a computer and the app on a
 | `{first_name}` | Ayesha | |
 | `{order_number}` | 1042 | Respects sequential order number plugins |
 | `{total}` | Rs 2,450.00 | Order total in the store's price format |
-| `{amount_due}` | Rs 2,450.00 | Only for cash on delivery orders that are still to be paid, empty otherwise |
+| `{amount_due}` | Rs 2,450.00 | The total minus partial refunds. Only for cash on delivery orders that are still to be paid, empty otherwise |
 | `{payment_method}` | Cash on delivery | Payment method title |
 | `{items}` | Lawn suit x2, Dupatta x1 | Up to five lines, then "+N" |
 | `{tracking}` | LE99887766 | Tracking number |

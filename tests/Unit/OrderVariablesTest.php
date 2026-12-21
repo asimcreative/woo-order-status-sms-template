@@ -57,6 +57,19 @@ final class OrderVariablesTest extends TestCase {
 		}
 	}
 
+	public function test_amount_due_leaves_out_partial_refunds() {
+		$vars = OrderVariables::from_order( new FakeOrder( array( 'total_refunded' => '450.00' ) ) );
+		$this->assertSame( 'PKR 2,000.00', $vars['amount_due'] );
+		$this->assertSame( 'PKR 2,450.00', $vars['total'] );
+
+		$vars = OrderVariables::from_order( new FakeOrder( array( 'total_refunded' => '2450.00' ) ) );
+		$this->assertSame( '', $vars['amount_due'] );
+	}
+
+	public function test_no_amount_due_for_free_orders() {
+		$this->assertSame( '', OrderVariables::from_order( new FakeOrder( array( 'total' => '0.00' ) ) )['amount_due'] );
+	}
+
 	public function test_falls_back_to_shipping_name() {
 		$order = new FakeOrder(
 			array(
