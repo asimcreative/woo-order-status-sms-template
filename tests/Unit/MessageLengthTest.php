@@ -71,4 +71,20 @@ final class MessageLengthTest extends TestCase {
 	public function test_emoji_counts_two_units() {
 		$this->assertSame( 4, MessageLength::analyze( 'ok👍' )['characters'] );
 	}
+
+	public function test_emoji_is_not_split_between_parts() {
+		// 134 units, but a part holds only 33 emoji (66 of its 67 units).
+		$r = MessageLength::analyze( str_repeat( '👍', 67 ) );
+		$this->assertSame( 134, $r['characters'] );
+		$this->assertSame( 3, $r['segments'] );
+		$this->assertSame( 65, $r['remaining'] );
+	}
+
+	public function test_extension_character_is_not_split_between_parts() {
+		// 306 units, but the euro sign does not fit in the last position of part 1.
+		$r = MessageLength::analyze( str_repeat( 'a', 152 ) . '€' . str_repeat( 'a', 152 ) );
+		$this->assertSame( 306, $r['characters'] );
+		$this->assertSame( 3, $r['segments'] );
+		$this->assertSame( 152, $r['remaining'] );
+	}
 }

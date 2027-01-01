@@ -33,24 +33,35 @@
 	function analyze(text) {
 		var chars = Array.from(text);
 		var gsm = true;
-		var units = 0;
+		var widths = [];
 		for (var i = 0; i < chars.length; i++) {
 			if (GSM.indexOf(chars[i]) !== -1) {
-				units += 1;
+				widths.push(1);
 			} else if (GSM_EXT.indexOf(chars[i]) !== -1) {
-				units += 2;
+				widths.push(2);
 			} else {
 				gsm = false;
 				break;
 			}
 		}
 		if (!gsm) {
-			units = 0;
-			chars.forEach(function (ch) { units += ch.length; });
+			widths = chars.map(function (ch) { return ch.length; });
 		}
+		var units = widths.reduce(function (sum, width) { return sum + width; }, 0);
 		var single = gsm ? 160 : 70;
 		var multi = gsm ? 153 : 67;
-		var segments = units === 0 ? 0 : (units <= single ? 1 : Math.ceil(units / multi));
+		var segments = units > 0 ? 1 : 0;
+		if (units > single) {
+			// A two-unit character is never split between parts.
+			var used = 0;
+			widths.forEach(function (width) {
+				if (used + width > multi) {
+					segments += 1;
+					used = 0;
+				}
+				used += width;
+			});
+		}
 		return { encoding: gsm ? 'GSM-7' : 'UCS-2', characters: units, segments: segments };
 	}
 

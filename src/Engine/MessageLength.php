@@ -33,14 +33,14 @@ final class MessageLength {
 	 * @return array{encoding: string, characters: int, segments: int, per_segment: int, remaining: int}
 	 */
 	public static function analyze( $text ) {
-		$chars = self::chars( (string) $text );
-		$gsm   = true;
-		$units = 0;
+		$chars  = self::chars( (string) $text );
+		$gsm    = true;
+		$widths = array();
 		foreach ( $chars as $char ) {
 			if ( false !== self::position( self::GSM_BASIC, $char ) ) {
-				++$units;
+				$widths[] = 1;
 			} elseif ( false !== self::position( self::GSM_EXTENDED, $char ) ) {
-				$units += 2;
+				$widths[] = 2;
 			} else {
 				$gsm = false;
 				break;
@@ -48,22 +48,30 @@ final class MessageLength {
 		}
 
 		if ( ! $gsm ) {
-			$units = 0;
+			$widths = array();
 			foreach ( $chars as $char ) {
 				// Characters outside the Basic Multilingual Plane (emoji) use two UTF-16 units.
-				$units += strlen( $char ) >= 4 ? 2 : 1;
+				$widths[] = strlen( $char ) >= 4 ? 2 : 1;
 			}
 		}
 
-		$single = $gsm ? 160 : 70;
-		$multi  = $gsm ? 153 : 67;
+		$units    = array_sum( $widths );
+		$single   = $gsm ? 160 : 70;
+		$multi    = $gsm ? 153 : 67;
+		$segments = $units > 0 ? 1 : 0;
+		$used     = $units;
 
-		if ( 0 === $units ) {
-			$segments = 0;
-		} elseif ( $units <= $single ) {
-			$segments = 1;
-		} else {
-			$segments = (int) ceil( $units / $multi );
+		if ( $units > $single ) {
+			// A two-unit character is never split between parts: it moves to
+			// the next one and leaves a position empty.
+			$used = 0;
+			foreach ( $widths as $width ) {
+				if ( $used + $width > $multi ) {
+					++$segments;
+					$used = 0;
+				}
+				$used += $width;
+			}
 		}
 		$per_segment = $segments > 1 ? $multi : $single;
 
@@ -72,7 +80,7 @@ final class MessageLength {
 			'characters'  => $units,
 			'segments'    => $segments,
 			'per_segment' => $per_segment,
-			'remaining'   => $segments ? $segments * $per_segment - $units : $single,
+			'remaining'   => $per_segment - $used,
 		);
 	}
 
