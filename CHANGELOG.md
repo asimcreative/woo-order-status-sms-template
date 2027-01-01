@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- The SMS counter could show one part too few when an emoji or a two-position character such as `€` or `[` fell on the border between two parts. Phones move it to the next part instead of splitting it.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed
